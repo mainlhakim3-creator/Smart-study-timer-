@@ -54,8 +54,8 @@ opacity:0.8;
 
 </style>
 </head>
+<body id="body">
 
-<body>
 
 <h1>Smart Study Timer</h1>
 
@@ -63,7 +63,7 @@ opacity:0.8;
 
 <button class="start" onclick="startTimer()">Start</button>
 <button class="pause" onclick="pauseTimer()">Pause</button>
-<button class="reset" onclick="resetTimer()">Reset</button>
+<button onclick="toggleMode()">Toggle Mode</button>
 
 <div class="quote" id="quote"></div>
 
@@ -72,6 +72,7 @@ opacity:0.8;
 let time = 1500
 let timerRunning = false
 let interval
+let sessions = 0
 
 function updateDisplay(){
 let minutes = Math.floor(time/60)
@@ -95,6 +96,9 @@ time--
 updateDisplay()
 }else{
 alert("Session Complete! Take a break.")
+
+sessions++
+document.getElementById("sessions").innerText = sessions
 clearInterval(interval)
 }
 
@@ -114,6 +118,22 @@ clearInterval(interval)
 timerRunning=false
 }
 
+function toggleMode(){
+
+  let body = document.getElementById("body")
+
+  if(body.style.background == "white"){
+  body.style.background = "#0f172a"
+  body.style.color = "white"
+  }else{
+  body.style.background = "white"
+  body.style.color = "black"
+  }
+
+  }
+
+<h3>Sessions Completed: <span id="sessions">0</span></h3>
+
 const quotes = [
 
 "Discipline beats motivation.",
@@ -121,8 +141,11 @@ const quotes = [
 "Small progress daily builds greatness.",
 "Your future is created today.",
 "Stay consistent."
-
 ]
+<audio controls>
+<source
+src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"> 
+</audio>
 
 document.getElementById("quote").innerText =
 quotes[Math.floor(Math.random()*quotes.length)]
